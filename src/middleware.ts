@@ -6,7 +6,7 @@ import { bonusBrandGuides } from "@/data/bonus-guides";
 const LEGACY_HOSTS = new Set<string>(LEGACY_SITE_HOSTS);
 
 function productionHosts(canonical: string) {
-  return new Set<string>([canonical, `www.${canonical}`, ...LEGACY_HOSTS]);
+  return new Set<string>([canonical, `www.${canonical}`, ...LEGACY_SITE_HOSTS]);
 }
 
 const compactSlugToCanonical = new Map(
