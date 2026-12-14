@@ -10,6 +10,14 @@ export type BlogPostLocaleBlock = {
   readTime: string;
   categoryKey: BlogCategoryKey;
   body: string[];
+  /** Optional: short tag above the title, e.g. "TELEGRAM ADS · REHBER" */
+  tag?: string;
+  /** Optional: data freshness note, e.g. "Veri: Aralık 2026" */
+  dataNote?: string;
+  /** Optional: 2-3 key numbers shown under the title */
+  inShort?: { value: string; label: string }[];
+  faq?: { q: string; a: string }[];
+  sources?: string[];
 };
 
 export type BlogPostEntry = {
@@ -29,4 +37,12 @@ export type LocalizedBlogPost = {
   readTime: string;
   categoryKey: BlogCategoryKey;
   body: string[];
+  /** Optional: short tag above the title, e.g. "TELEGRAM ADS · REHBER" */
+  tag?: string;
+  /** Optional: data freshness note, e.g. "Veri: Aralık 2026" */
+  dataNote?: string;
+  /** Optional: 2-3 key numbers shown under the title */
+  inShort?: { value: string; label: string }[];
+  faq?: { q: string; a: string }[];
+  sources?: string[];
 };

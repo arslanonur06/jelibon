@@ -23,6 +23,9 @@ export const TRUSTED_SITES_PATH = "/guvenilir-siteler";
 // We intentionally avoid VERCEL_URL because preview deployments leak *.vercel.app into canonicals.
 const DEFAULT_SITE_URL = "https://jelibon.app";
 
+/** Hosts that keep resolving after a domain move. They 301 to the canonical host. */
+export const LEGACY_SITE_HOSTS = ["jelibon.app", "www.jelibon.app"] as const;
+
 function toHttpsOrigin(raw: string): string {
   const host = raw.replace(/^https?:\/\//, "").replace(/\/$/, "");
   return `https://${host}`;
@@ -36,6 +39,14 @@ export function getSiteUrl(): string {
   if (productionHost) return toHttpsOrigin(productionHost);
 
   return DEFAULT_SITE_URL;
+}
+
+export function getCanonicalHost(): string {
+  try {
+    return new URL(getSiteUrl()).host.toLowerCase();
+  } catch {
+    return "jelibon.app";
+  }
 }
 
 /** Google Search Console HTML-tag token; override with `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`. */

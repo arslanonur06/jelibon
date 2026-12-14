@@ -11,6 +11,32 @@ const bonusKonuRedirects = [
   ["kredi-karti", "/blog/kredi-karti-yatirim-siteler-2026"],
 ];
 
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://jelibon.app"
+).replace(/\/$/, "");
+
+function canonicalHost() {
+  try {
+    return new URL(siteUrl).host.toLowerCase();
+  } catch {
+    return "jelibon.app";
+  }
+}
+
+/** Old domains and the www host permanently redirect to the canonical origin. */
+function hostRedirects() {
+  const canonical = canonicalHost();
+  const hosts = new Set(["jelibon.app", "www.jelibon.app", `www.${canonical}`]);
+  hosts.delete(canonical);
+
+  return [...hosts].map((host) => ({
+    source: "/:path*",
+    has: [{ type: "host", value: host }],
+    destination: `${siteUrl}/:path*`,
+    permanent: true,
+  }));
+}
+
 const nextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react"],
@@ -42,16 +68,25 @@ const nextConfig = {
         destination: "/guvenilir-siteler/:slug",
         permanent: true,
       },
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "www.jelibon.app" }],
-        destination: "https://jelibon.app/:path*",
-        permanent: true,
-      },
+      ...hostRedirects(),
       {
         source: "/favicon.ico",
         destination: "/icon.png",
         permanent: false,
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          {
+            key: "Link",
+            value:
+              '</llms.txt>; rel="alternate"; type="text/plain"; title="llms.txt", </llms-full.txt>; rel="alternate"; type="text/plain"; title="llms-full.txt"',
+          },
+        ],
       },
     ];
   },

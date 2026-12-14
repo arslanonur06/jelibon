@@ -62,7 +62,6 @@ URL kalıbı: `https://jelibon.app/guvenilir-siteler/{slug}`
 | 54 | Fashionbet | fashionbet |
 | 55 | Fenomenbet | fenomenbet |
 | 56 | Fifabahis | fifabahis |
-| 57 | Fixbet | fixbet |
 | 58 | Gamben | gamben |
 | 59 | Gameofbet | gameofbet |
 | 60 | Ganobet | ganobet |
@@ -211,7 +210,6 @@ URL kalıbı: `https://jelibon.app/guvenilir-siteler/{slug}`
 54. Fashionbet  
 55. Fenomenbet  
 56. Fifabahis  
-57. Fixbet  
 58. Gamben  
 59. Gameofbet  
 60. Ganobet  
