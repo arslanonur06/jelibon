@@ -64,7 +64,6 @@ const RAW_BONUS_BRANDS = [
   "Fashionbet",
   "Fenomenbet",
   "Fifabahis",
-  "Fixbet",
   "Gamben",
   "Gameofbet",
   "Ganobet",
@@ -164,6 +163,7 @@ const EXCLUDED_BRAND_SLUGS = new Set([
   "betoffice",
   "betpipo",
   "vippark",
+  "fixbet",
 ]);
 
 /** Eski / alternatif yazım slug → kanonik slug */

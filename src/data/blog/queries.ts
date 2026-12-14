@@ -138,18 +138,11 @@ const TR_BODY_REPLACEMENTS: ReadonlyArray<readonly [string, string]> = [
   [" Spoke ", " Alt sayfa "],
   ["hub’", "merkez sayfa "],
   ["spoke’", "alt sayfa "],
-  ["landing", "açılış sayfası"],
-  ["attribution", "ölçümleme"],
   ["guardrail", "çerçeve"],
-  ["snippet", "arama sonucu metni"],
-  ["hook", "açılış cümlesi"],
-  ["brief", "içerik planı"],
-  ["onboarding", "ilk kayıt akışı"],
   ["programatik SEO", "seri üretilmiş SEO"],
   ["kanonik", "ana"],
   ["uyum dili", "uyumluluk dili"],
   ["story", "anlatı"],
-  ["persona", "karakter"],
   ["CRM kuralıyla aynı gün", "CRM kuralı güncellendiği gün"],
   ["gürültü", "yanıltıcı dalgalanma"],
   ["çapa", "bağlantı metni"],
@@ -206,6 +199,11 @@ export function getLocalizedPost(
     readTime: block.readTime,
     categoryKey: block.categoryKey,
     body: block.body,
+    tag: block.tag,
+    dataNote: block.dataNote,
+    inShort: block.inShort,
+    faq: block.faq,
+    sources: block.sources,
   };
 }
 
@@ -222,6 +220,11 @@ export function getPostsForLocale(locale: Locale): LocalizedBlogPost[] {
         readTime: block.readTime,
         categoryKey: block.categoryKey,
         body: block.body,
+        tag: block.tag,
+        dataNote: block.dataNote,
+        inShort: block.inShort,
+        faq: block.faq,
+        sources: block.sources,
       };
     })
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());

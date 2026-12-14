@@ -42,11 +42,15 @@ import { canliBahisRehberi2026 } from "./posts/canli-bahis-rehberi-2026";
 import { sistemKuponuKombineRehber2026 } from "./posts/sistem-kuponu-kombine-rehber-2026";
 import { iddaaTerimleriSozluk2026 } from "./posts/iddaa-terimleri-sozluk-2026";
 import { futbolBahisleriRehberi2026 } from "./posts/futbol-bahisleri-rehberi-2026";
+import { telegramAdsFormatlariModerasyon2026 } from "./posts/telegram-ads-formatlari-moderasyon-2026";
+import { emojistarEkosistemiVaka2026 } from "./posts/emojistar-ekosistemi-vaka-2026";
 import { serviceContentBatch } from "./posts/batch";
 import { serviceContentBatch2 } from "./posts/batch2";
 import { sportsByDisciplineBatch } from "./posts/batch3";
 
 export const blogEntries: BlogPostEntry[] = [
+  telegramAdsFormatlariModerasyon2026,
+  emojistarEkosistemiVaka2026,
   ...sportsByDisciplineBatch,
   ...serviceContentBatch2,
   ...serviceContentBatch,

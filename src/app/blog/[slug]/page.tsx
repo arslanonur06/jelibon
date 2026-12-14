@@ -8,6 +8,7 @@ import { SporBahisTopicClusters } from "@/components/spor-bahis-topic-clusters";
 import { JelibonServiceTopicClusters } from "@/components/jelibon-service-topic-clusters";
 import { IgamingContentTopicClusters } from "@/components/igaming-content-topic-clusters";
 import { getAllSlugs, getLocalizedPost, getPostsForLocale } from "@/data/blog";
+import { BlogRichBody, getBlogToc } from "@/components/blog-rich-body";
 import { bonusBrandGuides } from "@/data/bonus-guides";
 import { getBonusTopicByBlogSlug } from "@/data/bonus-search-topics-tr";
 import { getSporBahisTopicByBlogSlug } from "@/data/spor-bahis-topics-tr";
@@ -68,6 +69,13 @@ export default function BlogPostPage({ params }: Props) {
         : "Related Posts";
   const relatedCta =
     locale === "tr" ? "Yazıyı oku" : locale === "ru" ? "Читать" : "Read post";
+  const toc = getBlogToc(post.body);
+  const labels =
+    locale === "tr"
+      ? { inShort: "Kısaca", toc: "İçindekiler", faq: "Sık sorulan sorular", sources: "Kaynaklar ve yöntem" }
+      : locale === "ru"
+        ? { inShort: "Коротко", toc: "Содержание", faq: "Вопросы и ответы", sources: "Источники и методика" }
+        : { inShort: "In short", toc: "Contents", faq: "Questions and answers", sources: "Sources and method" };
   const allLocalizedPosts = getPostsForLocale(locale).filter(
     (entry) => entry.slug !== post.slug,
   );
@@ -120,13 +128,15 @@ export default function BlogPostPage({ params }: Props) {
             </Link>
           </div>
           <p className="mt-8 text-xs font-semibold uppercase tracking-widest text-[#C4B5FD]">
-            {dict.blog.categoryLabelsByKey[post.categoryKey] ??
+            {post.tag ??
+              dict.blog.categoryLabelsByKey[post.categoryKey] ??
               post.categoryKey}
           </p>
           <h1 className="mt-4 font-display text-4xl font-semibold leading-tight text-white sm:text-5xl">
             {post.title}
           </h1>
-          <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-zinc-500">
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-zinc-500">
+            <span className="font-semibold text-zinc-300">Jelibon Marketing</span>
             <time dateTime={post.date}>
               {new Date(post.date).toLocaleDateString(dateLocale, {
                 year: "numeric",
@@ -135,16 +145,121 @@ export default function BlogPostPage({ params }: Props) {
               })}
             </time>
             <span>{post.readTime}</span>
+            {post.dataNote ? (
+              <span className="rounded-full border border-white/15 px-3 py-1 text-xs text-zinc-300">
+                {post.dataNote}
+              </span>
+            ) : null}
           </div>
+          {post.coverImage?.startsWith("/assets/blog/") ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={post.coverImage}
+              alt=""
+              className="mt-8 aspect-[16/8] w-full rounded-3xl border border-white/10 object-cover"
+            />
+          ) : null}
+          {post.inShort && post.inShort.length > 0 ? (
+            <section className="mt-8">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#F9A8D4]">
+                {labels.inShort}
+              </p>
+              <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                {post.inShort.map((item) => (
+                  <div
+                    key={item.value}
+                    className="rounded-2xl border border-white/10 bg-white/[0.04] p-5"
+                  >
+                    <p className="font-display text-3xl font-semibold text-white">
+                      {item.value}
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                      {item.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
+          {toc.length > 2 ? (
+            <nav
+              aria-label={labels.toc}
+              className="mt-8 rounded-2xl border border-white/10 bg-[#0c0c18]/60 p-5 sm:p-6"
+            >
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#C4B5FD]">
+                {labels.toc}
+              </p>
+              <ol className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+                {toc.map((item, index) => (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      className="text-zinc-300 transition hover:text-[#F9A8D4]"
+                    >
+                      <span className="mr-2 text-zinc-500">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          ) : null}
 
           <div className="glass-panel mt-10 rounded-3xl p-8 sm:p-10">
             <p className="text-lg leading-relaxed text-zinc-300">{post.excerpt}</p>
             <div className="mt-10 space-y-6 text-base leading-relaxed text-zinc-300">
-              {post.body.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
+              <BlogRichBody body={post.body} />
             </div>
           </div>
+          {post.faq && post.faq.length > 0 ? (
+            <section className="mt-12">
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
+                    mainEntity: post.faq.map((item) => ({
+                      "@type": "Question",
+                      name: item.q,
+                      acceptedAnswer: { "@type": "Answer", text: item.a },
+                    })),
+                  }),
+                }}
+              />
+              <h2 className="font-display text-2xl font-semibold text-white sm:text-3xl">
+                {labels.faq}
+              </h2>
+              <div className="mt-6 grid gap-3">
+                {post.faq.map((item) => (
+                  <details
+                    key={item.q}
+                    className="group rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4"
+                  >
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white">
+                      {item.q}
+                      <span className="text-[#F9A8D4] transition group-open:rotate-45">+</span>
+                    </summary>
+                    <p className="mt-3 leading-relaxed text-zinc-300">{item.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          ) : null}
+          {post.sources && post.sources.length > 0 ? (
+            <section className="mt-10 rounded-2xl border border-white/10 p-6">
+              <h2 className="text-sm font-semibold uppercase tracking-widest text-[#C4B5FD]">
+                {labels.sources}
+              </h2>
+              <ul className="mt-3 space-y-2 text-sm text-zinc-400">
+                {post.sources.map((source) => (
+                  <li key={source}>{source}</li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
           {bonusTopic ? (
             <div className="mt-12 rounded-3xl border border-white/10 bg-[#0c0c18]/60 p-6 sm:p-8">
               <BonusTopicBrandDirectory

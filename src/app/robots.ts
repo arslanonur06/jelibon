@@ -11,6 +11,31 @@ export default function robots(): MetadataRoute.Robots {
     }
   })();
 
+  const searchAndAiAgents = [
+    "Googlebot",
+    "Googlebot-Image",
+    "Google-Extended",
+    "GoogleOther",
+    "Bingbot",
+    "GPTBot",
+    "ChatGPT-User",
+    "OAI-SearchBot",
+    "ClaudeBot",
+    "Claude-SearchBot",
+    "anthropic-ai",
+    "PerplexityBot",
+    "Perplexity-User",
+    "Applebot",
+    "Applebot-Extended",
+    "CCBot",
+    "Amazonbot",
+    "meta-externalagent",
+    "FacebookBot",
+    "cohere-ai",
+    "DuckAssistBot",
+    "Bytespider",
+  ];
+
   return {
     rules: [
       {
@@ -18,11 +43,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
       {
-        userAgent: "Googlebot",
-        allow: "/",
-      },
-      {
-        userAgent: "Bingbot",
+        userAgent: searchAndAiAgents,
         allow: "/",
       },
     ],

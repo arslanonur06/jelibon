@@ -180,6 +180,15 @@ export default function BlogPage() {
                     className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(5,5,16,0.34)_0%,rgba(5,5,16,0.62)_100%)]"
                     aria-hidden
                   />
+                  {post.coverImage?.startsWith("/assets/blog/") ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={post.coverImage}
+                      alt=""
+                      loading="lazy"
+                      className="relative z-[1] aspect-[16/8] w-full object-cover"
+                    />
+                  ) : null}
                   <div className="relative z-[1] flex flex-1 flex-col p-8">
                     <p className="text-xs font-semibold uppercase tracking-widest text-[#C4B5FD] transition duration-500 group-hover:text-[#E9D5FF]">
                       {dict.blog.categoryLabelsByKey[post.categoryKey] ??
